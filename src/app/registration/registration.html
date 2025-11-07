@@ -1,0 +1,142 @@
+<div class="registration-container">
+  <div class="registration-content">
+    <h1 class="form-title">Registration Form</h1>
+    
+    <form [formGroup]="registrationForm" (ngSubmit)="onSubmit()" class="registration-form">
+      <!-- Name Field -->
+      <div class="form-group">
+        <label for="name" class="form-label">
+          Name <span class="required">*</span>
+        </label>
+        <input
+          type="text"
+          id="name"
+          formControlName="name"
+          class="form-input"
+          [class.invalid]="isFieldInvalid('name')"
+          placeholder="Enter your full name"
+        />
+        <span class="error-message" *ngIf="isFieldInvalid('name')">
+          {{ getErrorMessage('name') }}
+        </span>
+      </div>
+
+      <!-- Email Field -->
+      <div class="form-group">
+        <label for="email" class="form-label">
+          Email <span class="required">*</span>
+        </label>
+        <input
+          type="email"
+          id="email"
+          formControlName="email"
+          class="form-input"
+          [class.invalid]="isFieldInvalid('email')"
+          placeholder="Enter your email address"
+        />
+        <span class="error-message" *ngIf="isFieldInvalid('email')">
+          {{ getErrorMessage('email') }}
+        </span>
+      </div>
+
+      <!-- Phone Number Field -->
+      <div class="form-group">
+        <label for="phone" class="form-label">
+          Phone Number <span class="required">*</span>
+        </label>
+        <input
+          type="tel"
+          id="phone"
+          formControlName="phone"
+          class="form-input"
+          [class.invalid]="isFieldInvalid('phone')"
+          placeholder="Enter your phone number"
+          maxlength="10"
+          inputmode="numeric"
+        />
+        <span class="error-message" *ngIf="isFieldInvalid('phone')">
+          {{ getErrorMessage('phone') }}
+        </span>
+      </div>
+
+      <!-- Group Field -->
+      <div class="form-group">
+        <label for="group" class="form-label">
+          Group <span class="required">*</span>
+        </label>
+        <input
+          type="text"
+          id="group"
+          formControlName="group"
+          class="form-input"
+          [class.invalid]="isFieldInvalid('group')"
+          placeholder="Enter your group"
+        />
+        <span class="error-message" *ngIf="isFieldInvalid('group')">
+          {{ getErrorMessage('group') }}
+        </span>
+      </div>
+
+      <!-- Sub-Group Field -->
+      <div class="form-group">
+        <label for="subgroup" class="form-label">
+          Sub-Group <span class="required">*</span>
+        </label>
+        <input
+          type="text"
+          id="subgroup"
+          formControlName="subgroup"
+          class="form-input"
+          [class.invalid]="isFieldInvalid('subgroup')"
+          placeholder="Enter your sub-group"
+        />
+        <span class="error-message" *ngIf="isFieldInvalid('subgroup')">
+          {{ getErrorMessage('subgroup') }}
+        </span>
+      </div>
+
+      <!-- Resume Upload Field -->
+      <div class="form-group">
+        <label for="resume" class="form-label">
+          Resume (PDF only) <span class="required">*</span>
+        </label>
+        <div class="file-upload-wrapper">
+          <input
+            type="file"
+            id="resume"
+            accept=".pdf"
+            (change)="onFileSelected($event)"
+            class="file-input"
+            [class.invalid]="isFieldInvalid('resume')"
+          />
+          <label for="resume" class="file-label">
+            <span *ngIf="!selectedFile">Choose PDF file</span>
+            <span *ngIf="selectedFile" class="file-name">{{ selectedFile.name }}</span>
+          </label>
+        </div>
+        <span class="error-message" *ngIf="isFieldInvalid('resume')">
+          {{ getErrorMessage('resume') }}
+        </span>
+      </div>
+
+      <!-- Submit Button -->
+      <button type="submit" class="submit-button" [disabled]="registrationForm.invalid || isSubmitting">
+        {{ isSubmitting ? 'Submitting...' : 'Submit' }}
+      </button>
+    </form>
+  </div>
+</div>
+
+<div class="feedback-backdrop" *ngIf="showFeedback">
+  <div class="feedback-modal" role="dialog" aria-modal="true">
+    <h2 class="feedback-title" [class.success]="feedbackType === 'success'" [class.error]="feedbackType === 'error'">
+      {{ feedbackType === 'success' ? 'Success' : 'Error' }}
+    </h2>
+    <p class="feedback-message">
+      {{ feedbackMessage }}
+    </p>
+    <button type="button" class="feedback-close-button" (click)="closeFeedback()">
+      Close
+    </button>
+  </div>
+</div>

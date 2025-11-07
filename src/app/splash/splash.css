@@ -1,0 +1,208 @@
+.splash-container {
+  min-height: 100vh;
+  min-height: 100dvh; /* Dynamic viewport height for mobile */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(135deg, #f5f7fa 0%, #ffffff 100%);
+  padding: 2rem;
+  box-sizing: border-box;
+}
+
+.splash-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+  text-align: center;
+  width: 100%;
+  max-width: 500px;
+}
+
+.logo {
+  max-width: 300px;
+  width: 100%;
+  height: auto;
+  animation: fadeIn 0.8s ease-in;
+  object-fit: contain;
+}
+
+.registration-link {
+  display: inline-block;
+  padding: 1rem 2rem;
+  background: #007bff;
+  color: white;
+  text-decoration: none;
+  border-radius: 8px;
+  font-size: 1.1rem;
+  font-weight: 500;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 6px rgba(0, 123, 255, 0.3);
+  animation: fadeIn 1s ease-in;
+  width: 100%;
+  max-width: 300px;
+  text-align: center;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.registration-link:hover {
+  background: #0056b3;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 12px rgba(0, 123, 255, 0.4);
+}
+
+.registration-link:active {
+  transform: translateY(0);
+  background: #004085;
+}
+
+.company-name {
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: #0056b3;
+  margin: 0.4rem 0 0;
+  letter-spacing: 0.15rem;
+  text-transform: uppercase;
+  animation: fadeIn 0.9s ease-in;
+}
+
+.registration-link {
+  margin-top: 1.75rem;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Tablet and below */
+@media (max-width: 768px) {
+  .splash-container {
+    padding: 1.5rem;
+  }
+
+  .splash-content {
+    gap: 0;
+  }
+
+  .logo {
+    max-width: 250px;
+  }
+
+  .company-name {
+    font-size: 2rem;
+    letter-spacing: 0.12rem;
+    margin-top: 0.35rem;
+  }
+
+  .registration-link {
+    margin-top: 1.5rem;
+  }
+
+  .registration-link {
+    padding: 0.875rem 1.5rem;
+    font-size: 1rem;
+    max-width: 280px;
+  }
+}
+
+/* Mobile devices */
+@media (max-width: 480px) {
+  .splash-container {
+    padding: 1rem;
+  }
+
+  .splash-content {
+    gap: 0;
+  }
+
+  .logo {
+    max-width: 200px;
+  }
+
+  .company-name {
+    font-size: 1.75rem;
+    letter-spacing: 0.1rem;
+    margin-top: 0.3rem;
+  }
+
+  .registration-link {
+    margin-top: 1.25rem;
+  }
+
+  .registration-link {
+    padding: 0.875rem 1.25rem;
+    font-size: 0.95rem;
+    max-width: 100%;
+    min-height: 48px; /* Touch-friendly size */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+}
+
+/* Small mobile devices */
+@media (max-width: 360px) {
+  .splash-container {
+    padding: 0.75rem;
+  }
+
+  .splash-content {
+    gap: 0;
+  }
+
+  .logo {
+    max-width: 180px;
+  }
+
+  .company-name {
+    font-size: 1.5rem;
+    letter-spacing: 0.08rem;
+    margin-top: 0.25rem;
+  }
+
+  .registration-link {
+    margin-top: 1.1rem;
+  }
+
+  .registration-link {
+    padding: 0.75rem 1rem;
+    font-size: 0.9rem;
+  }
+}
+
+/* Landscape orientation for mobile */
+@media (max-height: 500px) and (orientation: landscape) {
+  .splash-container {
+    padding: 1rem;
+  }
+
+  .splash-content {
+    gap: 0;
+    flex-direction: row;
+    justify-content: center;
+  }
+
+  .logo {
+    max-width: 150px;
+  }
+
+  .company-name {
+    font-size: 1.5rem;
+    letter-spacing: 0.08rem;
+    margin-top: 0.25rem;
+  }
+
+  .registration-link {
+    max-width: 250px;
+    margin-top: 0;
+    margin-left: 1.5rem;
+  }
+}
+
