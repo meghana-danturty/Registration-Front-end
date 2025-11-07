@@ -27,7 +27,7 @@ export interface RegistrationResponse {
   providedIn: 'root',
 })
 export class Service {
-  private readonly registrationUrl = 'https://registration-1ln6.onrender.com/api/registration';
+  private readonly registrationUrl = 'http://147.93.102.64:3001/api/registration';
 
   constructor(private http: HttpClient) {}
 
